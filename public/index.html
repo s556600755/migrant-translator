@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>移工翻譯機</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section class="panel them flipped" id="them" aria-label="對方"></section>
+
+    <div class="bar">
+      <p id="notice" role="status" hidden></p>
+      <div class="controls">
+        <label class="lang">
+          <span>中文 ⇄</span>
+          <select id="partner" aria-label="對方的語言"></select>
+        </label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="confirm">先確認再播放</label>
+          <label class="check"><input type="checkbox" id="flip" checked>上方倒轉</label>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel me" id="me" aria-label="我"></section>
+  </main>
+
+  <template id="panel-template">
+    <div class="output" aria-live="polite">
+      <p class="label"></p>
+      <p class="main"></p>
+      <p class="back" hidden><span class="back-label"></span><span class="back-text"></span></p>
+      <p class="status"></p>
+    </div>
+    <div class="samples" hidden></div>
+    <div class="confirm-row" hidden>
+      <button type="button" class="send"></button>
+      <button type="button" class="cancel"></button>
+    </div>
+    <form class="typing" hidden>
+      <input type="text" maxlength="500" autocomplete="off">
+      <button type="submit"></button>
+    </form>
+    <div class="actions">
+      <button type="button" class="side type-toggle"></button>
+      <button type="button" class="mic"></button>
+      <button type="button" class="side replay" disabled></button>
+    </div>
+  </template>
+
+  <script src="languages.js"></script>
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

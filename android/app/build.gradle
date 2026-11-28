@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tw.translator.migrant'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'tw.translator.migrant'
+        minSdk 26
+        // 刻意停在 34：35 起系統會強制畫面延伸到狀態列下方，需要另外處理版面
+        targetSdk 34
+        versionCode 1
+        versionName '0.2.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// 沒有任何第三方套件，只用 Android 內建功能
